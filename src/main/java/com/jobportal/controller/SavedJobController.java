@@ -1,0 +1,78 @@
+
+package com.jobportal.controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
+
+import com.jobportal.entity.SavedJob;
+import com.jobportal.entity.User;
+import com.jobportal.service.SavedJobService;
+
+@RestController
+@RequestMapping("/api/saved-jobs")
+public class SavedJobController {
+
+    private final SavedJobService savedJobService;
+
+    public SavedJobController(SavedJobService savedJobService) {
+        this.savedJobService = savedJobService;
+    }
+
+    // Save Job
+    @PostMapping("/{jobId}")
+    public ResponseEntity<SavedJob> saveJob(@PathVariable Integer jobId) {
+
+        User user = getLoggedInUser();
+
+        if (!"JOB_SEEKER".equals(user.getRole())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        SavedJob savedJob = savedJobService.saveJob(jobId, user);
+
+        return new ResponseEntity<>(savedJob, HttpStatus.CREATED);
+    }
+
+    // Get My Saved Jobs
+    @GetMapping("/my")
+    public ResponseEntity<List<SavedJob>> getMySavedJobs() {
+
+        User user = getLoggedInUser();
+
+        if (!"JOB_SEEKER".equals(user.getRole())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        return ResponseEntity.ok(
+                savedJobService.getMySavedJobs(user.getId()));
+    }
+
+    // Remove Saved Job
+    @DeleteMapping("/{jobId}")
+    public ResponseEntity<String> removeSavedJob(
+            @PathVariable Integer jobId) {
+
+        User user = getLoggedInUser();
+
+        if (!"JOB_SEEKER".equals(user.getRole())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        savedJobService.removeSavedJob(jobId, user.getId());
+
+        return ResponseEntity.ok("Saved job removed successfully");
+    }
+
+    private User getLoggedInUser() {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        return (User) authentication.getPrincipal();
+    }
+}
