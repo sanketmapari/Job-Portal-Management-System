@@ -1,0 +1,50 @@
+
+# Java / Spring Boot
+backend/target/
+*.class
+*.log
+
+# Frontend / Node
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env
+Frontend/.env.*
+
+# Backend environment files
+backend/.env
+backend/.env.*
+
+# IDE files
+.metadata/
+.settings/
+.project
+.classpath
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
+
+# Ignore actual backend configuration
+/backend/src/main/resources/application.properties
+
+# Ignore local environment files
+/backend/.env
+/Frontend/.env
+/Frontend/.env.*
+
+# Ignore generated files
+/backend/target/
+/Frontend/node_modules/
+/Frontend/dist/
+
+# Eclipse
+/.metadata/
+
+**/.metadata/
+**/.project

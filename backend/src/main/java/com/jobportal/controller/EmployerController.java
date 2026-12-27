@@ -39,20 +39,6 @@ public class EmployerController {
         this.statsService = statsService;
     }
 
-    // Employer Dashboard
-    @GetMapping("/dashboard")
-    public ResponseEntity<String> employerDashboard() {
-
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        User user = (User) authentication.getPrincipal();
-
-        return ResponseEntity.ok(
-                "Welcome " + user.getName() +
-                "! You are logged in as " + user.getRole());
-    }
-
     // Employer Statistics
     @GetMapping("/stats")
     public ResponseEntity<EmployerStatsResponse> getEmployerStats() {

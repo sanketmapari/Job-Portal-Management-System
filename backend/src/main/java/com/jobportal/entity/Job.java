@@ -1,3 +1,4 @@
+
 package com.jobportal.entity;
 
 import java.time.LocalDateTime;
@@ -12,95 +13,107 @@ import jakarta.persistence.ManyToOne;
 @Entity
 public class Job {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer id;
-	
-	private String title;
-	private String description;
-	private String location;
-	private String salary;
-	private String jobType;
-	private String requiredSkills;
-	
-	private LocalDateTime createdAt = LocalDateTime.now();
-	
-	@ManyToOne
-	@JoinColumn(name = "employer_id")
-	private User employer;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-	public Integer getId() {
-		return id;
-	}
+    private String title;
 
-	public void setId(Integer id) {
-		this.id = id;
-	}
+    private String companyName;
 
-	public String getTitle() {
-		return title;
-	}
+    private String description;
 
-	public void setTitle(String title) {
-		this.title = title;
-	}
+    private String location;
 
-	public String getDescription() {
-		return description;
-	}
+    private String salary;
 
-	public void setDescription(String description) {
-		this.description = description;
-	}
+    private String jobType;
 
-	public String getLocation() {
-		return location;
-	}
+    private String requiredSkills;
 
-	public void setLocation(String location) {
-		this.location = location;
-	}
+    private LocalDateTime createdAt = LocalDateTime.now();
 
-	public String getSalary() {
-		return salary;
-	}
+    @ManyToOne
+    @JoinColumn(name = "employer_id")
+    private User employer;
 
-	public void setSalary(String salary) {
-		this.salary = salary;
-	}
+    public Integer getId() {
+        return id;
+    }
 
-	public String getJobType() {
-		return jobType;
-	}
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
-	public void setJobType(String jobType) {
-		this.jobType = jobType;
-	}
+    public String getTitle() {
+        return title;
+    }
 
-	public String getRequiredSkills() {
-		return requiredSkills;
-	}
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-	public void setRequiredSkills(String requiredSkills) {
-		this.requiredSkills = requiredSkills;
-	}
+    public String getCompanyName() {
+        return companyName;
+    }
 
-	public LocalDateTime getCreatedAt() {
-		return createdAt;
-	}
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
+    }
 
-	public void setCreatedAt(LocalDateTime createdAt) {
-		this.createdAt = createdAt;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public User getEmployer() {
-		return employer;
-	}
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-	public void setEmployer(User employer) {
-		this.employer = employer;
-	}
-	
-	
-	
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getSalary() {
+        return salary;
+    }
+
+    public void setSalary(String salary) {
+        this.salary = salary;
+    }
+
+    public String getJobType() {
+        return jobType;
+    }
+
+    public void setJobType(String jobType) {
+        this.jobType = jobType;
+    }
+
+    public String getRequiredSkills() {
+        return requiredSkills;
+    }
+
+    public void setRequiredSkills(String requiredSkills) {
+        this.requiredSkills = requiredSkills;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public User getEmployer() {
+        return employer;
+    }
+
+    public void setEmployer(User employer) {
+        this.employer = employer;
+    }
 }

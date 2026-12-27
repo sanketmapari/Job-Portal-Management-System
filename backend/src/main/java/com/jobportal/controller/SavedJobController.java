@@ -1,4 +1,3 @@
-
 package com.jobportal.controller;
 
 import java.util.List;
@@ -9,6 +8,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import com.jobportal.dto.SavedJobResponse;
+import com.jobportal.entity.Job;
 import com.jobportal.entity.SavedJob;
 import com.jobportal.entity.User;
 import com.jobportal.service.SavedJobService;
@@ -25,7 +26,8 @@ public class SavedJobController {
 
     // Save Job
     @PostMapping("/{jobId}")
-    public ResponseEntity<SavedJob> saveJob(@PathVariable Integer jobId) {
+    public ResponseEntity<SavedJobResponse> saveJob(
+            @PathVariable Integer jobId) {
 
         User user = getLoggedInUser();
 
@@ -35,12 +37,13 @@ public class SavedJobController {
 
         SavedJob savedJob = savedJobService.saveJob(jobId, user);
 
-        return new ResponseEntity<>(savedJob, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(convertToDTO(savedJob));
     }
 
     // Get My Saved Jobs
     @GetMapping("/my")
-    public ResponseEntity<List<SavedJob>> getMySavedJobs() {
+    public ResponseEntity<List<SavedJobResponse>> getMySavedJobs() {
 
         User user = getLoggedInUser();
 
@@ -48,8 +51,13 @@ public class SavedJobController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        return ResponseEntity.ok(
-                savedJobService.getMySavedJobs(user.getId()));
+        List<SavedJobResponse> response = savedJobService
+                .getMySavedJobs(user.getId())
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
+
+        return ResponseEntity.ok(response);
     }
 
     // Remove Saved Job
@@ -66,6 +74,32 @@ public class SavedJobController {
         savedJobService.removeSavedJob(jobId, user.getId());
 
         return ResponseEntity.ok("Saved job removed successfully");
+    }
+
+    // Convert Entity to DTO
+    private SavedJobResponse convertToDTO(SavedJob savedJob) {
+
+        Job job = savedJob.getJob();
+
+        SavedJobResponse response = new SavedJobResponse();
+
+        response.setSavedJobId(savedJob.getId());
+        response.setJobId(job.getId());
+        response.setTitle(job.getTitle());
+        response.setDescription(job.getDescription());
+        response.setLocation(job.getLocation());
+        response.setSalary(job.getSalary());
+        response.setJobType(job.getJobType());
+        response.setRequiredSkills(job.getRequiredSkills());
+        response.setCreatedAt(job.getCreatedAt());
+
+        if (job.getEmployer() != null) {
+            response.setCompanyName(job.getEmployer().getName());
+        } else {
+            response.setCompanyName("Not Available");
+        }
+
+        return response;
     }
 
     private User getLoggedInUser() {

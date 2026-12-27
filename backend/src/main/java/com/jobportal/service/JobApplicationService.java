@@ -26,19 +26,23 @@ public class JobApplicationService {
     private final JobRepository jobRepository;
     private final ApplicationStatusHistoryService historyService;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     public JobApplicationService(
             JobApplicationRepository applicationRepository,
             JobRepository jobRepository,
             ApplicationStatusHistoryService historyService,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            NotificationService notificationService) {
 
         this.applicationRepository = applicationRepository;
         this.jobRepository = jobRepository;
         this.historyService = historyService;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
+    // Apply for job
     public JobApplication applyForJob(JobApplication application) {
 
         jobRepository.findById(application.getJobId())
@@ -61,16 +65,21 @@ public class JobApplicationService {
         JobApplication savedApplication =
                 applicationRepository.save(application);
 
-        historyService.saveStatusHistory(savedApplication.getId(), "PENDING");
+        historyService.saveStatusHistory(
+                savedApplication.getId(), "PENDING");
 
         return savedApplication;
     }
 
+    // Get job seeker's applications
     public List<JobApplication> getMyApplications(Integer jobSeekerId) {
+
         return applicationRepository.findByJobSeekerId(jobSeekerId);
     }
 
-    public List<AppliedJobResponse> getMyApplicationsWithDetails(Integer jobSeekerId) {
+    // Get job seeker's applications with details
+    public List<AppliedJobResponse> getMyApplicationsWithDetails(
+            Integer jobSeekerId) {
 
         List<JobApplication> applications =
                 applicationRepository.findByJobSeekerId(jobSeekerId);
@@ -85,9 +94,7 @@ public class JobApplicationService {
                     application.getId(),
                     job.getId(),
                     job.getTitle(),
-                    job.getEmployer() != null
-                            ? job.getEmployer().getName()
-                            : "Not Available",
+                    job.getCompanyName(),
                     job.getLocation(),
                     application.getStatus(),
                     application.getAppliedAt()
@@ -95,41 +102,43 @@ public class JobApplicationService {
 
         }).collect(Collectors.toList());
     }
-    
 
-public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
+    // Get recent applications
+    public List<AppliedJobResponse> getRecentApplications(
+            Integer jobSeekerId) {
 
-    List<JobApplication> applications =
-            applicationRepository
-            .findTop5ByJobSeekerIdOrderByAppliedAtDesc(jobSeekerId);
+        List<JobApplication> applications =
+                applicationRepository
+                        .findTop5ByJobSeekerIdOrderByAppliedAtDesc(jobSeekerId);
 
-    return applications.stream().map(application -> {
+        return applications.stream().map(application -> {
 
-        Job job = jobRepository.findById(application.getJobId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Job not found"));
+            Job job = jobRepository.findById(application.getJobId())
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND, "Job not found"));
 
-        return new AppliedJobResponse(
-                application.getId(),
-                job.getId(),
-                job.getTitle(),
-                job.getEmployer() != null
-                        ? job.getEmployer().getName()
-                        : "Not Available",
-                job.getLocation(),
-                application.getStatus(),
-                application.getAppliedAt()
-        );
+            return new AppliedJobResponse(
+                    application.getId(),
+                    job.getId(),
+                    job.getTitle(),
+                    job.getCompanyName(),
+                    job.getLocation(),
+                    application.getStatus(),
+                    application.getAppliedAt()
+            );
 
-    }).collect(Collectors.toList());
-}
+        }).collect(Collectors.toList());
+    }
 
-
+    // Get applications for a job
     public List<JobApplication> getJobApplications(Integer jobId) {
+
         return applicationRepository.findByJobId(jobId);
     }
 
-    public List<JobApplication> getEmployerApplications(Integer employerId) {
+    // Get employer applications
+    public List<JobApplication> getEmployerApplications(
+            Integer employerId) {
 
         List<Integer> jobIds = jobRepository.findByEmployerId(employerId)
                 .stream()
@@ -140,8 +149,8 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
     }
 
     // Employer applications with applicant details
-    public List<AdminApplicationResponse> getEmployerApplicationsWithDetails(
-            Integer employerId) {
+    public List<AdminApplicationResponse>
+            getEmployerApplicationsWithDetails(Integer employerId) {
 
         List<JobApplication> applications =
                 getEmployerApplications(employerId);
@@ -158,33 +167,54 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
         Job job = jobRepository.findById(application.getJobId())
                 .orElse(null);
 
-        User jobSeeker = userRepository.findById(application.getJobSeekerId())
+        User jobSeeker = userRepository
+                .findById(application.getJobSeekerId())
                 .orElse(null);
 
-        AdminApplicationResponse response = new AdminApplicationResponse();
+        AdminApplicationResponse response =
+                new AdminApplicationResponse();
 
         response.setApplicationId(application.getId());
+
         response.setJobId(application.getJobId());
 
         response.setJobTitle(
-                job != null ? job.getTitle() : "Job Not Available");
+                job != null
+                        ? job.getTitle()
+                        : "Job Not Available");
+
+        // Company Name from Job
+        response.setCompanyName(
+                job != null && job.getCompanyName() != null
+                        ? job.getCompanyName()
+                        : "Not Available");
 
         response.setJobSeekerId(application.getJobSeekerId());
 
         response.setJobSeekerName(
-                jobSeeker != null ? jobSeeker.getName() : "User Not Available");
+                jobSeeker != null
+                        ? jobSeeker.getName()
+                        : "User Not Available");
 
         response.setEmail(
-                jobSeeker != null ? jobSeeker.getEmail() : null);
+                jobSeeker != null
+                        ? jobSeeker.getEmail()
+                        : null);
 
         response.setPhone(
-                jobSeeker != null ? jobSeeker.getPhone() : null);
+                jobSeeker != null
+                        ? jobSeeker.getPhone()
+                        : null);
 
         response.setSkills(
-                jobSeeker != null ? jobSeeker.getSkills() : null);
+                jobSeeker != null
+                        ? jobSeeker.getSkills()
+                        : null);
 
         response.setEducation(
-                jobSeeker != null ? jobSeeker.getEducation() : null);
+                jobSeeker != null
+                        ? jobSeeker.getEducation()
+                        : null);
 
         response.setEmployerName(
                 job != null && job.getEmployer() != null
@@ -201,6 +231,8 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
         return response;
     }
 
+    // Employer updates application status
+    @Transactional
     public JobApplication updateApplicationStatus(
             Integer applicationId,
             Integer employerId,
@@ -219,6 +251,8 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
                         HttpStatus.FORBIDDEN,
                         "You cannot update this application"));
 
+        String oldStatus = application.getStatus();
+
         application.setStatus(status);
 
         JobApplication updatedApplication =
@@ -227,9 +261,14 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
         historyService.saveStatusHistory(
                 updatedApplication.getId(), status);
 
+        if (!status.equals(oldStatus)) {
+            createStatusNotification(updatedApplication, status);
+        }
+
         return updatedApplication;
     }
 
+    // Admin updates application status
     @Transactional
     public JobApplication updateApplicationStatusByAdmin(
             Integer applicationId, String status) {
@@ -241,6 +280,8 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Application not found"));
 
+        String oldStatus = application.getStatus();
+
         application.setStatus(status);
 
         JobApplication updatedApplication =
@@ -249,9 +290,63 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
         historyService.saveStatusHistory(
                 updatedApplication.getId(), status);
 
+        if (!status.equals(oldStatus)) {
+            createStatusNotification(updatedApplication, status);
+        }
+
         return updatedApplication;
     }
 
+    // Create notification for Job Seeker
+    private void createStatusNotification(
+            JobApplication application, String status) {
+
+        User jobSeeker = userRepository
+                .findById(application.getJobSeekerId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Job Seeker not found"));
+
+        Job job = jobRepository.findById(application.getJobId())
+                .orElse(null);
+
+        String jobTitle = job != null
+                ? job.getTitle()
+                : "your applied job";
+
+        String message;
+
+        switch (status) {
+
+            case "UNDER_REVIEW":
+                message = "Your application for "
+                        + jobTitle
+                        + " is now under review.";
+                break;
+
+            case "ACCEPTED":
+                message = "Congratulations! Your application for "
+                        + jobTitle
+                        + " has been accepted.";
+                break;
+
+            case "REJECTED":
+                message = "Your application for "
+                        + jobTitle
+                        + " has been rejected.";
+                break;
+
+            default:
+                message = "Your application status for "
+                        + jobTitle
+                        + " has been updated to "
+                        + status + ".";
+        }
+
+        notificationService.createNotification(jobSeeker, message);
+    }
+
+    // Validate application status
     private void validateStatus(String status) {
 
         if (status == null ||
@@ -265,6 +360,7 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
         }
     }
 
+    // Get application history
     public List<ApplicationStatusHistory> getApplicationHistory(
             Integer applicationId, Integer jobSeekerId) {
 
@@ -282,46 +378,54 @@ public List<AppliedJobResponse> getRecentApplications(Integer jobSeekerId) {
         return historyService.getStatusHistory(applicationId);
     }
 
-    public List<AdminApplicationResponse> getAllApplicationsWithDetails() {
+    // Get all applications with details
+    public List<AdminApplicationResponse>
+            getAllApplicationsWithDetails() {
 
-        List<JobApplication> applications = applicationRepository.findAll();
+        List<JobApplication> applications =
+                applicationRepository.findAll();
 
         return applications.stream()
                 .map(this::mapApplicationDetails)
                 .collect(Collectors.toList());
     }
 
+    // Get all applications
     public List<JobApplication> getAllApplications() {
+
         return applicationRepository.findAll();
     }
 
+    // Delete application by Admin
     @Transactional
     public void deleteApplication(Integer applicationId) {
 
-        JobApplication application = applicationRepository.findById(applicationId)
+        JobApplication application = applicationRepository
+                .findById(applicationId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Application not found"));
 
         historyService.deleteHistory(applicationId);
         applicationRepository.delete(application);
     }
-    
 
-@Transactional
-public void deleteMyApplication(Integer applicationId, Integer jobSeekerId) {
+    // Delete own application
+    @Transactional
+    public void deleteMyApplication(
+            Integer applicationId, Integer jobSeekerId) {
 
-    JobApplication application = applicationRepository.findById(applicationId)
-            .orElseThrow(() -> new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Application not found"));
+        JobApplication application = applicationRepository
+                .findById(applicationId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Application not found"));
 
-    if (!application.getJobSeekerId().equals(jobSeekerId)) {
-        throw new ResponseStatusException(
-                HttpStatus.FORBIDDEN,
-                "You cannot delete another user's application");
+        if (!application.getJobSeekerId().equals(jobSeekerId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You cannot delete another user's application");
+        }
+
+        historyService.deleteHistory(applicationId);
+        applicationRepository.delete(application);
     }
-
-    historyService.deleteHistory(applicationId);
-    applicationRepository.delete(application);
-}
-
 }

@@ -1,0 +1,280 @@
+
+/* Main Container */
+
+.browse-container {
+    min-height: 100vh;
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #334155;
+}
+
+/* Navbar */
+
+.browse-navbar {
+    background: #1e293b;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.browse-navbar h2 {
+    margin: 0;
+    color: white;
+    font-size: 24px;
+}
+
+.browse-nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.browse-nav-buttons button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.browse-nav-buttons button:hover {
+    background: #1d4ed8;
+}
+
+.browse-nav-buttons .browse-logout-btn {
+    background: #dc2626;
+}
+
+.browse-nav-buttons .browse-logout-btn:hover {
+    background: #b91c1c;
+}
+
+/* Main Content */
+
+.browse-content {
+    padding: 40px 5%;
+}
+
+.browse-content h1 {
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.browse-content > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.available-jobs-heading {
+    color: #1e293b;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* Search */
+
+.job-search {
+    width: 100%;
+    max-width: 650px;
+    padding: 13px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+    box-sizing: border-box;
+}
+
+.job-search:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Jobs Grid */
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Job Card */
+
+.job-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+.job-card h2 {
+    color: #1e293b;
+    margin: 0 0 10px;
+    font-size: 22px;
+}
+
+.job-card h4 {
+    color: #2563eb;
+    margin: 0 0 18px;
+    font-size: 16px;
+}
+
+.job-card p {
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.job-card .job-description {
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+.job-posted-date {
+    color: #64748b;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+/* Action Buttons */
+
+.job-card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.job-card-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+/* Save Job Button */
+
+.job-card-actions .save-job-btn {
+    background: #0f766e;
+}
+
+.job-card-actions .save-job-btn:hover {
+    background: #115e59;
+}
+
+/* Remove Saved Button */
+
+.job-card-actions .save-job-btn.saved {
+    background: #dc2626;
+}
+
+.job-card-actions .save-job-btn.saved:hover {
+    background: #b91c1c;
+}
+
+/* Apply Button */
+
+.job-card-actions .apply-btn {
+    background: #2563eb;
+}
+
+.job-card-actions .apply-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Disabled Buttons */
+
+.job-card-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Error Message */
+
+.error-message {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+    color: #dc2626;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.error-message button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .browse-content {
+        padding: 30px 20px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .browse-navbar {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .browse-nav-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .browse-nav-buttons button {
+        flex: 1;
+        padding: 10px;
+    }
+
+    .job-card {
+        padding: 20px;
+    }
+
+    .job-card-actions {
+        flex-direction: column;
+    }
+
+    .job-card-actions button {
+        width: 100%;
+        padding: 12px;
+    }
+
+}

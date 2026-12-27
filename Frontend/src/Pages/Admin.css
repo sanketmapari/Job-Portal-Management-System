@@ -1,0 +1,516 @@
+
+/* =====================================
+   GLOBAL ADMIN STYLING
+===================================== */
+
+.admin-container {
+    min-height: 100vh;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+/* =====================================
+   ADMIN NAVBAR
+===================================== */
+
+.admin-navbar {
+    min-height: 75px;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    background: #172554;
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+.admin-navbar h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.admin-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.admin-nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.admin-nav-links a:hover {
+    color: #93c5fd;
+}
+
+.admin-nav-links button {
+    padding: 10px 19px;
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.admin-nav-links button:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}
+
+/* =====================================
+   ADMIN CONTENT
+===================================== */
+
+.admin-content {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto;
+    box-sizing: border-box;
+}
+
+.admin-content h1 {
+    color: #172554;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.admin-content > p {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* =====================================
+   DASHBOARD STATISTICS
+===================================== */
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+}
+
+.admin-stat-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 15px;
+}
+
+.admin-stat-card h2 {
+    color: #172554;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* =====================================
+   FILTER SECTION
+===================================== */
+
+.admin-filter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    width: fit-content;
+    margin: 25px 0;
+    padding: 18px 22px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.admin-filter label {
+    color: #172554;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-filter select {
+    min-width: 210px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.admin-filter select:hover,
+.admin-filter select:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+}
+
+.admin-filter select:focus {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =====================================
+   TABLE WRAPPER
+===================================== */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+/* =====================================
+   ADMIN TABLE
+===================================== */
+
+.admin-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.admin-table thead {
+    background: #172554;
+    color: #ffffff;
+}
+
+.admin-table th {
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =====================================
+   STATUS DROPDOWN
+===================================== */
+
+.admin-table .admin-status-select {
+    width: 150px;
+    min-width: 150px;
+    height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.admin-table .admin-status-select:hover {
+    border-color: #2563eb;
+}
+
+.admin-table .admin-status-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.admin-table .admin-status-select option {
+    background: #ffffff;
+    color: #334155;
+}
+
+.admin-table td:nth-child(7) {
+    min-width: 165px;
+}
+
+/* =====================================
+   DELETE BUTTON
+===================================== */
+
+.admin-delete-btn {
+    padding: 9px 15px;
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.admin-delete-btn:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}
+
+/* =====================================
+   MESSAGES
+===================================== */
+
+.admin-message {
+    padding: 12px 15px;
+    margin: 15px 0;
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.admin-error {
+    padding: 12px 15px;
+    margin: 15px 0;
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.admin-empty {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* =====================================
+   CREATE EMPLOYER FORM
+===================================== */
+
+.create-employer-container {
+    width: 100%;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    box-sizing: border-box;
+}
+
+.create-employer-container h2 {
+    margin: 0 0 10px;
+    color: #172554;
+    text-align: center;
+    font-size: 25px;
+}
+
+.create-employer-container p {
+    margin-bottom: 28px;
+    color: #64748b;
+    text-align: center;
+    font-size: 14px;
+}
+
+.employer-form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 19px;
+}
+
+.employer-form-group label {
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.employer-form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+}
+
+.employer-form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.create-employer-btn {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.create-employer-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+}
+
+.create-employer-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .admin-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 4%;
+    }
+
+    .admin-nav-links {
+        gap: 15px;
+    }
+
+    .admin-content {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .admin-content h1 {
+        font-size: 25px;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .admin-stat-card {
+        padding: 20px;
+    }
+
+    .admin-stat-card h2 {
+        font-size: 27px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .admin-navbar h2 {
+        font-size: 21px;
+    }
+
+    .admin-nav-links {
+        gap: 12px;
+    }
+
+    .admin-nav-links a {
+        font-size: 13px;
+    }
+
+    .admin-content {
+        width: 92%;
+    }
+
+    .admin-content h1 {
+        font-size: 23px;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-filter {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .admin-filter select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-table-wrapper {
+        padding: 10px;
+    }
+
+    .create-employer-container {
+        padding: 25px 20px;
+        margin: 25px auto;
+    }
+
+    .create-employer-container h2 {
+        font-size: 22px;
+    }
+
+}

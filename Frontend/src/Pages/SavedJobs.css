@@ -1,0 +1,145 @@
+.saved-jobs-container {
+    min-height: 100vh;
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #334155;
+}
+
+.saved-jobs-navbar {
+    background: #1e293b;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.saved-jobs-navbar h2 {
+    margin: 0;
+    color: white;
+}
+
+.saved-jobs-navbar button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.saved-jobs-navbar button:hover {
+    background: #1d4ed8;
+}
+
+.saved-jobs-navbar .saved-logout-btn {
+    background: #dc2626;
+}
+
+.saved-jobs-navbar .saved-logout-btn:hover {
+    background: #b91c1c;
+}
+
+.saved-jobs-content {
+    padding: 40px 5%;
+}
+
+.saved-jobs-content h1 {
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.saved-jobs-content > p {
+    color: #64748b;
+}
+
+.saved-jobs-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.saved-job-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.saved-job-card h2 {
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.saved-job-card h4 {
+    color: #2563eb;
+    margin-bottom: 18px;
+}
+
+.saved-job-card p {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.saved-description {
+    margin-top: 15px;
+}
+
+.remove-saved-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.remove-saved-btn:hover {
+    background: #b91c1c;
+}
+
+.saved-empty {
+    background: white;
+    padding: 40px;
+    margin-top: 30px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.saved-empty button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.saved-message {
+    margin-top: 20px;
+    color: #2563eb;
+}
+
+@media (max-width: 700px) {
+    .saved-jobs-list {
+        grid-template-columns: 1fr;
+    }
+
+    .saved-jobs-navbar {
+        padding: 15px;
+    }
+
+    .saved-jobs-navbar button {
+        padding: 8px 10px;
+        margin-left: 5px;
+    }
+
+    .saved-jobs-content {
+        padding: 25px 15px;
+    }
+}

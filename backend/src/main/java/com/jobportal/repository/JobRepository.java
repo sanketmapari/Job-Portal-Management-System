@@ -29,6 +29,6 @@ public interface JobRepository extends JpaRepository<Job, Integer> {
 
     // Job recommendations based on skills
     List<Job> findByRequiredSkillsContainingIgnoreCase(String skill);
-    
+
     long countByEmployerId(Integer employerId);
 }

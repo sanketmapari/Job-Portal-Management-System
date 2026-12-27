@@ -29,8 +29,14 @@ public interface JobApplicationRepository extends JpaRepository<JobApplication, 
     long countByJobSeekerId(Integer jobSeekerId);
 
     long countByJobSeekerIdAndStatus(Integer jobSeekerId, String status);
-    
+
     long countByJobIdIn(List<Integer> jobIds);
 
     long countByJobIdInAndStatus(List<Integer> jobIds, String status);
+
+    // Delete all applications of a Job Seeker
+    void deleteByJobSeekerId(Integer jobSeekerId);
+
+    // Delete all applications belonging to selected Jobs
+    void deleteByJobIdIn(List<Integer> jobIds);
 }

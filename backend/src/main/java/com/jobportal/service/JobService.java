@@ -36,6 +36,15 @@ public class JobService {
     // Post Job and Send Notifications
     public Job postJob(Job job, User employer) {
 
+        if (job.getCompanyName() == null ||
+                job.getCompanyName().isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Company name is required");
+        }
+
+        job.setCompanyName(job.getCompanyName().trim());
         job.setEmployer(employer);
 
         Job savedJob = jobRepository.save(job);
@@ -47,6 +56,8 @@ public class JobService {
 
             String message = "New Job Posted: "
                     + savedJob.getTitle()
+                    + " at "
+                    + savedJob.getCompanyName()
                     + " in "
                     + savedJob.getLocation();
 
@@ -70,7 +81,7 @@ public class JobService {
                         HttpStatus.NOT_FOUND, "Job not found"));
     }
 
-    // Get Employer Posted Jobs
+    // Employer Posted Jobs
     public List<Job> getMyPostedJobs(User employer) {
         return jobRepository.findByEmployerId(employer.getId());
     }
@@ -85,10 +96,18 @@ public class JobService {
                 jobId, employer.getId()
         ).orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
-                "Job not found or you are not authorized"
-        ));
+                "Job not found or you are not authorized"));
+
+        if (updatedJob.getCompanyName() == null ||
+                updatedJob.getCompanyName().isBlank()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Company name is required");
+        }
 
         job.setTitle(updatedJob.getTitle());
+        job.setCompanyName(updatedJob.getCompanyName().trim());
         job.setDescription(updatedJob.getDescription());
         job.setLocation(updatedJob.getLocation());
         job.setSalary(updatedJob.getSalary());
@@ -105,8 +124,7 @@ public class JobService {
                 jobId, employer.getId()
         ).orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
-                "Job not found or you are not authorized"
-        ));
+                "Job not found or you are not authorized"));
 
         jobRepository.delete(job);
     }
@@ -117,6 +135,10 @@ public class JobService {
         Job job = jobRepository.findById(jobId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Job not found"));
+
+        if (updatedJob.getCompanyName() != null) {
+            job.setCompanyName(updatedJob.getCompanyName().trim());
+        }
 
         job.setTitle(updatedJob.getTitle());
         job.setDescription(updatedJob.getDescription());

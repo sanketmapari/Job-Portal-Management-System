@@ -27,6 +27,7 @@ public class JobController {
     // Post Job
     @PostMapping("/post")
     public ResponseEntity<Job> postJob(@RequestBody Job job) {
+
         Authentication authentication =
                 SecurityContextHolder.getContext().getAuthentication();
 
@@ -40,12 +41,14 @@ public class JobController {
     // Employer - View Own Posted Jobs
     @GetMapping("/my-posted")
     public ResponseEntity<List<Job>> getMyPostedJobs() {
+
         Authentication authentication =
                 SecurityContextHolder.getContext().getAuthentication();
 
         User employer = (User) authentication.getPrincipal();
 
-        return ResponseEntity.ok(jobService.getMyPostedJobs(employer));
+        return ResponseEntity.ok(
+                jobService.getMyPostedJobs(employer));
     }
 
     // Employer - Update Own Job
@@ -60,8 +63,7 @@ public class JobController {
         User employer = (User) authentication.getPrincipal();
 
         return ResponseEntity.ok(
-                jobService.updateJob(id, job, employer)
-        );
+                jobService.updateJob(id, job, employer));
     }
 
     // Employer - Delete Own Job
@@ -84,7 +86,7 @@ public class JobController {
         return ResponseEntity.ok(jobService.getAllJobs());
     }
 
-    // Search Jobs with Filters
+    // Search Jobs
     @GetMapping("/search")
     public ResponseEntity<List<Job>> searchJobs(
             @RequestParam(required = false) String title,

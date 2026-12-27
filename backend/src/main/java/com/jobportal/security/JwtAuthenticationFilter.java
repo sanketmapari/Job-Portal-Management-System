@@ -1,10 +1,10 @@
+
 package com.jobportal.security;
 
-import java.util.List;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -22,11 +22,27 @@ import jakarta.servlet.http.HttpServletResponse;
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    @Autowired
-    private JwtService jwtService;
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
 
-    @Autowired
-    private UserRepository userRepository;
+    public JwtAuthenticationFilter(
+            JwtService jwtService,
+            UserRepository userRepository) {
+
+        this.jwtService = jwtService;
+        this.userRepository = userRepository;
+    }
+
+    // Skip JWT validation for public APIs and CORS preflight
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+
+        String path = request.getServletPath();
+
+        return request.getMethod().equals("OPTIONS")
+                || path.equals("/api/users/register")
+                || path.equals("/api/users/login");
+    }
 
     @Override
     protected void doFilterInternal(
@@ -38,6 +54,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+
             filterChain.doFilter(request, response);
             return;
         }
@@ -48,7 +65,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             String email = jwtService.extractEmail(token);
 
-            Optional<User> optionalUser = userRepository.findByEmail(email);
+            Optional<User> optionalUser =
+                    userRepository.findByEmail(email);
 
             if (optionalUser.isPresent()
                     && jwtService.isTokenValid(token, email)) {
@@ -62,17 +80,28 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         new UsernamePasswordAuthenticationToken(
                                 user,
                                 null,
-                                List.of(new SimpleGrantedAuthority(
-                                        "ROLE_" + user.getRole()))
+                                List.of(
+                                        new SimpleGrantedAuthority(
+                                                "ROLE_" + user.getRole()
+                                        )
+                                )
                         );
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
+            } else {
+
+                throw new RuntimeException("Invalid or expired token");
             }
 
         } catch (Exception e) {
 
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            SecurityContextHolder.clearContext();
+
+            response.setStatus(
+                    HttpServletResponse.SC_UNAUTHORIZED
+            );
+
             response.setContentType("application/json");
 
             response.getWriter().write(

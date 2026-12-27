@@ -1,0 +1,123 @@
+
+/* Dashboard Main */
+.dashboard-container {
+    min-height: 100vh;
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #334155;
+}
+
+/* Navbar */
+.dashboard-navbar {
+    background: #1e293b;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-navbar h2 {
+    margin: 0;
+    color: white;
+}
+
+.dashboard-navbar button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.dashboard-navbar button:hover {
+    background: #b91c1c;
+}
+
+/* Dashboard Content */
+.dashboard-content {
+    padding: 40px 5%;
+}
+
+.dashboard-content h1 {
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.dashboard-content > p {
+    color: #64748b;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+.dashboard-card h3 {
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Card Buttons */
+.dashboard-card button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.dashboard-card button:hover {
+    background: #1d4ed8;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .dashboard-navbar {
+        padding: 15px;
+    }
+
+    .dashboard-content {
+        padding: 25px 15px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 22px;
+    }
+
+    .dashboard-navbar h2 {
+        font-size: 20px;
+    }
+}
