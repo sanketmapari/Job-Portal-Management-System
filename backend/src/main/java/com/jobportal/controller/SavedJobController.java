@@ -1,3 +1,4 @@
+
 package com.jobportal.controller;
 
 import java.util.List;
@@ -93,11 +94,13 @@ public class SavedJobController {
         response.setRequiredSkills(job.getRequiredSkills());
         response.setCreatedAt(job.getCreatedAt());
 
-        if (job.getEmployer() != null) {
-            response.setCompanyName(job.getEmployer().getName());
-        } else {
-            response.setCompanyName("Not Available");
-        }
+        // Get Company Name from Job Entity
+        response.setCompanyName(
+            job.getCompanyName() != null &&
+            !job.getCompanyName().isBlank()
+                ? job.getCompanyName()
+                : "Not Available"
+        );
 
         return response;
     }
