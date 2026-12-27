@@ -1,41 +1,39 @@
 
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+import Login from "./Pages/Login";
+import Register from "./Pages/Register";
 
 // Job Seeker Pages
-import JobSeekerDashboard from "./pages/JobSeekerDashboard";
-import BrowseJobs from "./pages/BrowseJobs";
-import MyApplications from "./pages/MyApplications";
-import ApplicationHistory from "./pages/ApplicationHistory";
-import Profile from "./pages/Profile";
-import SavedJobs from "./pages/SavedJobs";
-import Notifications from "./pages/Notifications";
+import JobSeekerDashboard from "./Pages/JobSeekerDashboard";
+import BrowseJobs from "./Pages/BrowseJobs";
+import MyApplications from "./Pages/MyApplications";
+import ApplicationHistory from "./Pages/ApplicationHistory";
+import Profile from "./Pages/Profile";
+import SavedJobs from "./Pages/SavedJobs";
+import Notifications from "./Pages/Notifications";
 
 // Employer Pages
-import EmployerDashboard from "./pages/EmployerDashboard";
-import EmployerJobs from "./pages/EmployerJobs";
-import EmployerApplications from "./pages/EmployerApplications";
-import PostJob from "./pages/PostJob";
+import EmployerDashboard from "./Pages/EmployerDashboard";
+import EmployerJobs from "./Pages/EmployerJobs";
+import EmployerApplications from "./Pages/EmployerApplications";
+import PostJob from "./Pages/PostJob";
 
 // Admin Pages
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminUsers from "./pages/AdminUsers";
-import AdminJobs from "./pages/AdminJobs";
-import AdminApplications from "./pages/AdminApplications";
-import CreateEmployer from "./pages/CreateEmployer";
+import AdminDashboard from "./Pages/AdminDashboard";
+import AdminUsers from "./Pages/AdminUsers";
+import AdminJobs from "./Pages/AdminJobs";
+import AdminApplications from "./Pages/AdminApplications";
+import CreateEmployer from "./Pages/CreateEmployer";
 
 import "./App.css";
 
 // Home Page
 function Home() {
-
     return (
         <div className="home-container">
 
             <nav className="navbar">
-
                 <h2>JobPortal</h2>
 
                 <div className="nav-links">
@@ -45,11 +43,9 @@ function Home() {
                     <Link to="/login">Login</Link>
                     <Link to="/register">Register</Link>
                 </div>
-
             </nav>
 
             <section className="hero-section">
-
                 <h1>Find Your Dream Job Today</h1>
 
                 <p>
@@ -60,11 +56,9 @@ function Home() {
                 <Link to="/browse-jobs" className="hero-btn">
                     Explore Jobs
                 </Link>
-
             </section>
 
             <section className="features-section" id="about">
-
                 <h2>Why Choose JobPortal?</h2>
 
                 <div className="features-container">
@@ -94,7 +88,6 @@ function Home() {
                     </div>
 
                 </div>
-
             </section>
 
             <footer className="footer">
@@ -109,11 +102,8 @@ function Home() {
 
 // Main App
 function App() {
-
     return (
-
         <BrowserRouter>
-
             <Routes>
 
                 {/* Home */}
@@ -208,9 +198,7 @@ function App() {
                 />
 
             </Routes>
-
         </BrowserRouter>
-
     );
 }
 
