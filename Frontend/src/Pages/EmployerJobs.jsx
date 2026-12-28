@@ -137,31 +137,40 @@ function EmployerJobs() {
         <div className="employer-container">
 
             {/* Navbar */}
-            <nav className="employer-navbar">
-                <h2>JobPortal Employer</h2>
+			<nav className="employer-navbar">
 
-                <div className="employer-nav-links">
-                    <Link to="/employer-dashboard">
-                        Dashboard
-                    </Link>
+			    <Link to="/employer-dashboard" className="employer-brand">
+			        Job<span>Portal</span>
+			    </Link>
 
-                    <Link to="/employer-jobs">
-                        My Jobs
-                    </Link>
+			    <div className="employer-nav-links">
 
-                    <Link to="/post-job">
-                        Post Job
-                    </Link>
+			        <Link
+			            to="/employer-dashboard"
+			            className="employer-nav-active"
+			        >
+			            Dashboard
+			        </Link>
 
-                    <Link to="/employer-applications">
-                        Applications
-                    </Link>
+			        <Link to="/employer-jobs">
+			            My Jobs
+			        </Link>
 
-                    <button onClick={handleLogout}>
-                        Logout
-                    </button>
-                </div>
-            </nav>
+			        <Link to="/post-job">
+			            Post Job
+			        </Link>
+
+			        <Link to="/employer-applications">
+			            Applications
+			        </Link>
+
+			        <button onClick={handleLogout}>
+			            Logout
+			        </button>
+
+			    </div>
+
+			</nav>
 
             {/* Main Content */}
             <div className="employer-content">

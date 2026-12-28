@@ -339,3 +339,402 @@ footer {
 
 }
 
+/* =====================================
+   JOB PORTAL - GLOBAL CSS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #263247;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+/* FULL SCREEN */
+
+#root {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: left !important;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    background: #172554;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.navbar h2 {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #93c5fd;
+}
+
+/* NAV BUTTONS */
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-buttons button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.login-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: white;
+}
+
+.login-btn:hover {
+    background: white;
+    color: #172554;
+}
+
+.register-btn {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: white;
+}
+
+.register-btn:hover {
+    background: #1d4ed8;
+}
+
+/* HOME PAGE */
+
+.home-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-section {
+    width: 100%;
+    min-height: 520px;
+    background: linear-gradient(120deg, #eff6ff, #dbeafe);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero-section h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 20px;
+    color: #172554;
+    line-height: 1.2;
+}
+
+.hero-section p {
+    font-size: 17px;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    max-width: 950px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* FEATURES */
+
+.features-section {
+    width: 100%;
+    padding: 65px 5%;
+    text-align: center;
+    background: #f4f7fb;
+    flex: 1;
+}
+
+.features-section h2 {
+    font-size: 30px;
+    margin-bottom: 40px;
+    color: #172554;
+}
+
+.features-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    gap: 22px;
+}
+
+.feature-card {
+    flex: 1;
+    background: white;
+    padding: 32px 22px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+
+.feature-card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.feature-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+    width: 100%;
+    min-height: 85px;
+    background: #172554;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .features-container {
+        flex-wrap: wrap;
+    }
+
+    .feature-card {
+        flex: 1 1 40%;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 4%;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-section {
+        min-height: 450px;
+    }
+
+    .features-container {
+        flex-direction: column;
+    }
+
+    .feature-card {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar h2 {
+        font-size: 22px;
+    }
+
+    .hero-section h1 {
+        font-size: 29px;
+    }
+
+    .hero-section p {
+        font-size: 15px;
+    }
+
+    .features-section {
+        padding: 45px 5%;
+    }
+
+    .features-section h2 {
+        font-size: 25px;
+    }
+}
+
+
+/* =====================================
+   FULL SCREEN PROJECT FIX
+===================================== */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-width: 320px;
+}
+
+#root {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0;
+    border: none !important;
+    box-sizing: border-box;
+    text-align: initial;
+}
+
+
+/* =====================================
+   NAVBAR POSITION AND SPACING FIX
+===================================== */
+
+.home-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Navbar Fixed at Top */
+
+.home-container .navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 6% !important;
+
+    background: #172554;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo */
+
+.home-container .navbar h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 27px;
+    color: white;
+    white-space: nowrap;
+}
+
+/* Navigation Links */
+
+.home-container .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Navigation Link Design */
+
+.home-container .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.home-container .nav-links a:hover {
+    color: #93c5fd;
+}
+
+/* Responsive Navbar */
+
+@media (max-width: 768px) {
+    .home-container .navbar {
+        padding: 15px 4% !important;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .home-container .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+}

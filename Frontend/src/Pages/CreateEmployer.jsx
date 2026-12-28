@@ -5,7 +5,6 @@ import API from "../services/api";
 import "./Admin.css";
 
 function CreateEmployer() {
-
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -14,8 +13,9 @@ function CreateEmployer() {
     });
 
     const [message, setMessage] = useState("");
-    const [error, setError] = useState("");
+    const [messageType, setMessageType] = useState("");
     const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -30,15 +30,22 @@ function CreateEmployer() {
         e.preventDefault();
 
         setMessage("");
-        setError("");
+        setMessageType("");
 
         if (
             !formData.name.trim() ||
             !formData.email.trim() ||
-            !formData.password.trim() ||
+            !formData.password ||
             !formData.phone.trim()
         ) {
-            setError("Please fill in all fields.");
+            setMessage("Please fill in all fields.");
+            setMessageType("error");
+            return;
+        }
+
+        if (formData.password.length < 6) {
+            setMessage("Password must be at least 6 characters.");
+            setMessageType("error");
             return;
         }
 
@@ -57,8 +64,10 @@ function CreateEmployer() {
 
             setMessage(
                 response.data?.message ||
-                "Employer created successfully!"
+                "Employer account created successfully!"
             );
+
+            setMessageType("success");
 
             setFormData({
                 name: "",
@@ -68,10 +77,9 @@ function CreateEmployer() {
             });
 
         } catch (err) {
-
             const responseData = err.response?.data;
 
-            setError(
+            setMessage(
                 responseData?.message ||
                 (typeof responseData === "string"
                     ? responseData
@@ -79,6 +87,8 @@ function CreateEmployer() {
                 err.message ||
                 "Unable to create employer."
             );
+
+            setMessageType("error");
 
         } finally {
             setLoading(false);
@@ -88,173 +98,285 @@ function CreateEmployer() {
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("role");
-
         window.location.href = "/login";
     };
 
     return (
         <div className="admin-container">
 
-            {/* Admin Navbar */}
-            <nav className="admin-navbar">
+		
+		{/* ADMIN NAVBAR */}
 
-                <h2>JobPortal Admin</h2>
+		<nav className="admin-navbar">
 
-                <div className="admin-nav-links">
+		    <Link to="/admin-dashboard" className="admin-brand">
+		        Job<span>Portal</span>
+		    </Link>
 
-                    <Link to="/admin-dashboard">
-                        Dashboard
-                    </Link>
+		    <div className="admin-nav-links">
 
-                    <Link to="/admin-users">
-                        Users
-                    </Link>
+		        <Link to="/admin-dashboard">
+		            Dashboard
+		        </Link>
 
-                    <Link to="/admin-jobs">
-                        Jobs
-                    </Link>
+		        <Link to="/admin-users">
+		            Users
+		        </Link>
 
-                    <Link to="/admin-applications">
-                        Applications
-                    </Link>
+		        <Link to="/admin-jobs">
+		            Jobs
+		        </Link>
 
-                    <Link to="/create-employer">
-                        Create Employer
-                    </Link>
+		        <Link
+		            to="/admin-applications"
+		            
+		        >
+		            Applications
+		        </Link>
 
-                    <button onClick={handleLogout}>
-                        Logout
-                    </button>
+		        <Link to="/create-employer" className="admin-nav-active">
+		            Create Employer
+		        </Link>
 
-                </div>
+		        <button onClick={handleLogout}>
+		            Logout
+		        </button>
 
-            </nav>
+		    </div>
 
-            {/* Main Content */}
+		</nav>
+
+
+            {/* MAIN CONTENT */}
+
             <main className="admin-content">
 
-                <div className="create-employer-container">
+                <div className="employer-page-layout">
 
-                    <h2>Create Employer Account</h2>
+                    {/* LEFT INFORMATION PANEL */}
 
-                    <p>
-                        Enter employer details below.
-                    </p>
+                    <div className="employer-info-panel">
 
-                    {/* Success Message */}
-                    {message && (
-                        <div className="admin-message">
-                            {message}
-                        </div>
-                    )}
-
-                    {/* Error Message */}
-                    {error && (
-                        <div className="admin-error">
-                            {error}
-                        </div>
-                    )}
-
-                    {/* Employer Form */}
-                    <form
-                        onSubmit={handleSubmit}
-                        autoComplete="off"
-                    >
-
-                        {/* Employer Name */}
-                        <div className="employer-form-group">
-
-                            <label>Employer Name</label>
-
-                            <input
-                                type="text"
-                                name="name"
-                                placeholder="Enter employer name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                autoComplete="off"
-                                required
-                            />
-
+                        <div className="employer-info-icon">
+                            <span>+</span>
                         </div>
 
-                        {/* Employer Email */}
-                        <div className="employer-form-group">
+                        <span className="employer-info-tag">
+                            ADMINISTRATION
+                        </span>
 
-                            <label>Email Address</label>
+                        <h1>
+                            Create Employer
+                            <br />
+                            <span>Account.</span>
+                        </h1>
 
-                            <input
-                                type="email"
-                                name="employer_email"
-                                placeholder="Enter employer email address"
-                                value={formData.email}
-                                onChange={(e) =>
-                                    setFormData((prev) => ({
-                                        ...prev,
-                                        email: e.target.value
-                                    }))
+                        <p>
+                            Add a new employer to JobPortal.
+                            Employers can manage their company
+                            profile, post jobs and review applications.
+                        </p>
+
+                        <div className="employer-info-list">
+
+                            <div>
+                                <span>✓</span>
+                                Create employer accounts
+                            </div>
+
+                            <div>
+                                <span>✓</span>
+                                Enable job posting access
+                            </div>
+
+                            <div>
+                                <span>✓</span>
+                                Manage recruitment activities
+                            </div>
+
+                        </div>
+
+                        <div className="employer-info-footer">
+                            Employer accounts created here are assigned
+                            the EMPLOYER role.
+                        </div>
+
+                    </div>
+
+                    {/* RIGHT FORM PANEL */}
+
+                    <div className="employer-form-card">
+
+                        <div className="employer-form-heading">
+
+                            <span className="employer-form-label">
+                                NEW ACCOUNT
+                            </span>
+
+                            <h2>Create Employer Account</h2>
+
+                            <p>
+                                Enter the employer details below.
+                            </p>
+
+                        </div>
+
+                        {/* MESSAGE */}
+
+                        {message && (
+                            <div className={`employer-alert ${messageType}`}>
+                                <span>
+                                    {messageType === "success" ? "✓" : "!"}
+                                </span>
+
+                                {message}
+                            </div>
+                        )}
+
+                        {/* FORM */}
+
+                        <form onSubmit={handleSubmit}>
+
+                            {/* NAME */}
+
+                            <div className="employer-input-group">
+
+                                <label htmlFor="employer-name">
+                                    Employer Name
+                                </label>
+
+                                <div className="employer-input-wrapper">
+                                    <span>👤</span>
+
+                                    <input
+                                        id="employer-name"
+                                        type="text"
+                                        name="name"
+                                        placeholder="Enter employer name"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        autoComplete="off"
+                                        required
+                                    />
+                                </div>
+
+                            </div>
+
+                            {/* EMAIL */}
+
+                            <div className="employer-input-group">
+
+                                <label htmlFor="employer-email">
+                                    Email Address
+                                </label>
+
+                                <div className="employer-input-wrapper">
+                                    <span>✉</span>
+
+                                    <input
+                                        id="employer-email"
+                                        type="email"
+                                        name="email"
+                                        placeholder="Enter email address"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        autoComplete="off"
+                                        required
+                                    />
+                                </div>
+
+                            </div>
+
+                            {/* PASSWORD */}
+
+                            <div className="employer-input-group">
+
+                                <label htmlFor="employer-password">
+                                    Password
+                                </label>
+
+                                <div className="employer-input-wrapper">
+
+                                    <span>🔒</span>
+
+                                    <input
+                                        id="employer-password"
+                                        type={showPassword ? "text" : "password"}
+                                        name="password"
+                                        placeholder="Create password"
+                                        value={formData.password}
+                                        onChange={handleChange}
+                                        autoComplete="new-password"
+                                        minLength={6}
+                                        required
+                                    />
+
+                                    <button
+                                        type="button"
+                                        className="employer-password-toggle"
+                                        onClick={() =>
+                                            setShowPassword(!showPassword)
+                                        }
+                                    >
+                                        {showPassword ? "Hide" : "Show"}
+                                    </button>
+
+                                </div>
+
+                                <small>
+                                    Minimum 6 characters required.
+                                </small>
+
+                            </div>
+
+                            {/* PHONE */}
+
+                            <div className="employer-input-group">
+
+                                <label htmlFor="employer-phone">
+                                    Phone Number
+                                </label>
+
+                                <div className="employer-input-wrapper">
+                                    <span>☎</span>
+
+                                    <input
+                                        id="employer-phone"
+                                        type="tel"
+                                        name="phone"
+                                        placeholder="Enter phone number"
+                                        value={formData.phone}
+                                        onChange={handleChange}
+                                        autoComplete="off"
+                                        required
+                                    />
+                                </div>
+
+                            </div>
+
+                            {/* SUBMIT */}
+
+                            <button
+                                type="submit"
+                                className="create-employer-btn"
+                                disabled={loading}
+                            >
+                                {loading
+                                    ? "Creating Account..."
+                                    : "Create Employer Account"
                                 }
-                                autoComplete="off"
-                                required
-                            />
 
+                                {!loading && <span>→</span>}
+                            </button>
+
+                        </form>
+
+                        <div className="employer-form-note">
+                            <span>🔐</span>
+                            This action is available to administrators only.
                         </div>
 
-                        {/* Employer Password */}
-                        <div className="employer-form-group">
-
-                            <label>Password</label>
-
-                            <input
-                                type="password"
-                                name="employer_new_password"
-                                placeholder="Create employer password"
-                                value={formData.password}
-                                onChange={(e) =>
-                                    setFormData((prev) => ({
-                                        ...prev,
-                                        password: e.target.value
-                                    }))
-                                }
-                                autoComplete="new-password"
-                                minLength={6}
-                                required
-                            />
-
-                        </div>
-
-                        {/* Phone Number */}
-                        <div className="employer-form-group">
-
-                            <label>Phone Number</label>
-
-                            <input
-                                type="tel"
-                                name="phone"
-                                placeholder="Enter phone number"
-                                value={formData.phone}
-                                onChange={handleChange}
-                                autoComplete="off"
-                                required
-                            />
-
-                        </div>
-
-                        {/* Submit Button */}
-                        <button
-                            type="submit"
-                            className="create-employer-btn"
-                            disabled={loading}
-                        >
-
-                            {loading
-                                ? "Creating..."
-                                : "Create Employer"
-                            }
-
-                        </button>
-
-                    </form>
+                    </div>
 
                 </div>
 

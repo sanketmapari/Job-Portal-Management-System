@@ -21,17 +21,17 @@ function ApplicationHistory() {
 
         const loadHistory = async () => {
             try {
+                setLoading(true);
+                setError("");
+
                 const response = await API.get(
                     `/applications/${applicationId}/history`
                 );
 
                 if (!ignore) {
                     setHistory(
-                        Array.isArray(response.data)
-                            ? response.data
-                            : []
+                        Array.isArray(response.data) ? response.data : []
                     );
-                    setError("");
                 }
             } catch (error) {
                 console.error("History Error:", error);
@@ -40,7 +40,9 @@ function ApplicationHistory() {
                     if (error.response?.status === 401) {
                         setError("Please login first.");
                     } else if (error.response?.status === 403) {
-                        setError("You are not authorized to view this history.");
+                        setError(
+                            "You are not authorized to view this history."
+                        );
                     } else {
                         setError(
                             error.response?.data?.message ||
@@ -71,7 +73,13 @@ function ApplicationHistory() {
     const formatDate = (date) => {
         if (!date) return "Date not available";
 
-        return new Date(date).toLocaleString("en-IN", {
+        const parsedDate = new Date(date);
+
+        if (Number.isNaN(parsedDate.getTime())) {
+            return "Date not available";
+        }
+
+        return parsedDate.toLocaleString("en-IN", {
             day: "2-digit",
             month: "short",
             year: "numeric",
@@ -81,99 +89,217 @@ function ApplicationHistory() {
     };
 
     const getStatusClass = (status) => {
-        return status?.toLowerCase().replace(/\s+/g, "_") || "";
+        return status?.toLowerCase().replace(/\s+/g, "_") || "default";
     };
 
     return (
         <div className="history-container">
 
+            {/* NAVBAR */}
             <nav className="history-navbar">
-                <h2>JobPortal</h2>
+                <div className="history-brand">
+                    <div className="history-brand-icon">J</div>
+                    <h2>JobPortal</h2>
+                </div>
 
-                <div>
-                    <button onClick={() => navigate("/my-applications")}>
+                <div className="history-nav-actions">
+                    <button
+                        className="history-nav-btn"
+                        onClick={() => navigate("/my-applications")}
+                    >
                         My Applications
                     </button>
 
-                    <button onClick={handleLogout}>
+                    <button
+                        className="history-logout-btn"
+                        onClick={handleLogout}
+                    >
                         Logout
                     </button>
                 </div>
             </nav>
 
-            <div className="history-content">
+            {/* MAIN CONTENT */}
+            <main className="history-content">
 
                 <button
-                    className="back-btn"
+                    className="history-back-btn"
                     onClick={() => navigate("/my-applications")}
                 >
-                    ← Back to Applications
+                    <span>←</span> Back to Applications
                 </button>
 
-                <h1>Application Status History</h1>
+                {/* PAGE HEADING */}
+                <div className="history-page-heading">
+                    <div>
+                        <span className="history-eyebrow">
+                            APPLICATION TRACKING
+                        </span>
 
-                <h3>{jobTitle}</h3>
+                        <h1>Application History</h1>
 
-                {companyName && <p>{companyName}</p>}
-
-                <p className="application-id">
-                    Application ID: {applicationId}
-                </p>
-
-                {loading && <h3>Loading History...</h3>}
-
-                {!loading && error && (
-                    <div className="history-error">
-                        <p>{error}</p>
-
-                        <button onClick={() => window.location.reload()}>
-                            Try Again
-                        </button>
+                        <p>
+                            Track the progress and status updates of your
+                            job application.
+                        </p>
                     </div>
-                )}
 
-                {!loading && !error && (
-                    <div className="history-card">
+                    <div className="history-heading-icon">
+                        <span>↗</span>
+                    </div>
+                </div>
 
-                        <h2>Status Timeline</h2>
+                {/* APPLICATION INFORMATION */}
+                <section className="history-info-card">
 
-                        {history.length === 0 ? (
-                            <p>No status history available.</p>
-                        ) : (
-                            <div className="timeline">
+                    <div className="history-info-main">
+                        <div className="history-job-icon">
+                            {jobTitle.charAt(0).toUpperCase()}
+                        </div>
 
-                                {history.map((item) => (
-                                    <div
-                                        className="timeline-item"
-                                        key={item.id}
-                                    >
-                                        <div className="timeline-dot"></div>
+                        <div>
+                            <span className="history-info-label">
+                                JOB POSITION
+                            </span>
 
-                                        <div className="timeline-details">
+                            <h2>{jobTitle}</h2>
+
+                            {companyName && (
+                                <p>{companyName}</p>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="history-application-number">
+                        <span>APPLICATION ID</span>
+                        <strong>#{applicationId}</strong>
+                    </div>
+
+                </section>
+
+                {/* TIMELINE */}
+                <section className="history-card">
+
+                    <div className="history-card-header">
+                        <div>
+                            <h2>Application Timeline</h2>
+                            <p>
+                                Your application status update history
+                            </p>
+                        </div>
+
+                        <div className="history-update-count">
+                            {history.length} Updates
+                        </div>
+                    </div>
+
+                    {loading && (
+                        <div className="history-loading">
+                            <div className="history-spinner"></div>
+                            <h3>Loading application history...</h3>
+                            <p>Please wait while we fetch your updates.</p>
+                        </div>
+                    )}
+
+                    {!loading && error && (
+                        <div className="history-error">
+                            <div className="history-error-icon">!</div>
+
+                            <h3>Unable to load history</h3>
+                            <p>{error}</p>
+
+                            <button
+                                onClick={() => window.location.reload()}
+                            >
+                                Try Again
+                            </button>
+                        </div>
+                    )}
+
+                    {!loading && !error && history.length === 0 && (
+                        <div className="history-empty">
+                            <div className="history-empty-icon">◷</div>
+                            <h3>No status updates yet</h3>
+                            <p>
+                                Your application status updates will
+                                appear here when available.
+                            </p>
+                        </div>
+                    )}
+
+                    {!loading && !error && history.length > 0 && (
+                        <div className="history-timeline">
+
+                            {history.map((item, index) => (
+                                <div
+                                    className="history-timeline-item"
+                                    key={item.id ?? index}
+                                >
+                                    <div className="history-timeline-marker">
+                                        <div className="history-timeline-dot">
+                                            ✓
+                                        </div>
+                                    </div>
+
+                                    <div className="history-timeline-content">
+
+                                        <div className="history-event-top">
                                             <span
                                                 className={`history-status ${getStatusClass(item.status)}`}
                                             >
-                                                {item.status}
+                                                {item.status || "Unknown"}
                                             </span>
 
-                                            <p>
-                                                Status updated on:
-                                            </p>
-
-                                            <strong>
-                                                {formatDate(item.changedAt)}
-                                            </strong>
+                                            <span className="history-event-number">
+                                                UPDATE {index + 1}
+                                            </span>
                                         </div>
+
+                                        <h3>
+                                            {item.status === "ACCEPTED"
+                                                ? "Application Accepted"
+                                                : item.status === "REJECTED"
+                                                ? "Application Rejected"
+                                                : item.status === "UNDER_REVIEW"
+                                                ? "Application Under Review"
+                                                : item.status === "PENDING"
+                                                ? "Application Submitted"
+                                                : "Application Status Updated"}
+                                        </h3>
+
+                                        <p className="history-event-description">
+                                            {item.status === "ACCEPTED"
+                                                ? "Your application has been accepted."
+                                                : item.status === "REJECTED"
+                                                ? "Your application has been rejected."
+                                                : item.status === "UNDER_REVIEW"
+                                                ? "Your application is currently being reviewed."
+                                                : item.status === "PENDING"
+                                                ? "Your application is waiting for review."
+                                                : "Your application status has been updated."}
+                                        </p>
+
+                                        <div className="history-event-date">
+                                            <span>◷</span>
+                                            {formatDate(item.changedAt)}
+                                        </div>
+
                                     </div>
-                                ))}
+                                </div>
+                            ))}
 
-                            </div>
-                        )}
+                        </div>
+                    )}
 
-                    </div>
-                )}
+                </section>
 
-            </div>
+                <div className="history-footer-note">
+                    <span>ⓘ</span>
+                    Application updates are displayed according to the
+                    status history recorded by the system.
+                </div>
+
+            </main>
         </div>
     );
 }

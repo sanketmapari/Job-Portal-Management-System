@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
-import "./Employer.css";
+import "./EmployerDashboard.css";
 
 function EmployerDashboard() {
     const navigate = useNavigate();
@@ -40,80 +40,169 @@ function EmployerDashboard() {
         navigate("/login");
     };
 
+    const stats = [
+        {
+            title: "Total Jobs",
+            value: dashboard.totalJobs,
+            icon: "💼",
+            className: "stat-blue"
+        },
+        {
+            title: "Total Applications",
+            value: dashboard.totalApplications,
+            icon: "📄",
+            className: "stat-purple"
+        },
+        {
+            title: "Pending Applications",
+            value: dashboard.pendingApplications,
+            icon: "⏳",
+            className: "stat-orange"
+        },
+        {
+            title: "Under Review",
+            value: dashboard.underReviewApplications,
+            icon: "🔍",
+            className: "stat-cyan"
+        },
+        {
+            title: "Accepted",
+            value: dashboard.acceptedApplications,
+            icon: "✓",
+            className: "stat-green"
+        },
+        {
+            title: "Rejected",
+            value: dashboard.rejectedApplications,
+            icon: "✕",
+            className: "stat-red"
+        }
+    ];
+
     return (
         <div className="employer-dashboard">
 
-            {/* Navbar */}
+            {/* NAVBAR */}
             <nav className="employer-navbar">
-
-                <h2>JobPortal Employer</h2>
+                <Link to="/employer-dashboard" className="employer-brand">
+                    Job<span>Portal</span>
+                </Link>
 
                 <div className="employer-nav-links">
-
-                    <Link to="/employer-dashboard">
-                        Dashboard
-                    </Link>
-
-                    <Link to="/employer-jobs">
-                        My Jobs
-                    </Link>
-
-                    <Link to="/post-job">
-                        Post Job
-                    </Link>
-
-                    <Link to="/employer-applications">
-                        Applications
-                    </Link>
+                   
 
                     <button onClick={handleLogout}>
                         Logout
                     </button>
-
                 </div>
-
             </nav>
 
-            {/* Dashboard Content */}
-            <div className="employer-content">
+            {/* MAIN CONTENT */}
+            <main className="employer-content">
 
-                <h1>Employer Dashboard</h1>
+                {/* WELCOME SECTION */}
+                <section className="employer-welcome">
+                    <div>
+                        <span className="employer-eyebrow">
+                            EMPLOYER WORKSPACE
+                        </span>
 
-                <div className="dashboard-stats">
+                        <h1>Welcome to Your Dashboard</h1>
 
-                    <div className="stat-card">
-                        <h3>Total Jobs</h3>
-                        <p>{dashboard.totalJobs}</p>
+                        <p>
+                            Manage your job postings, review applications
+                            and find the right talent for your company.
+                        </p>
+
+                        <Link to="/post-job" className="employer-post-btn">
+                            + Post a New Job
+                        </Link>
                     </div>
 
-                    <div className="stat-card">
-                        <h3>Total Applications</h3>
-                        <p>{dashboard.totalApplications}</p>
+                    <div className="employer-welcome-icon">
+                        🏢
+                    </div>
+                </section>
+
+                {/* STATISTICS */}
+                <section className="employer-stats-section">
+
+                    <div className="employer-section-heading">
+                        <div>
+                            <h2>Dashboard Overview</h2>
+                            <p>Here is a summary of your recruitment activity.</p>
+                        </div>
                     </div>
 
-                    <div className="stat-card">
-                        <h3>Pending</h3>
-                        <p>{dashboard.pendingApplications}</p>
+                    <div className="dashboard-stats">
+                        {stats.map((stat) => (
+                            <div
+                                className={`stat-card ${stat.className}`}
+                                key={stat.title}
+                            >
+                                <div className="stat-card-top">
+                                    <div className="stat-icon">
+                                        {stat.icon}
+                                    </div>
+                                </div>
+
+                                <h3>{stat.title}</h3>
+
+                                <p>{stat.value ?? 0}</p>
+                            </div>
+                        ))}
                     </div>
 
-                    <div className="stat-card">
-                        <h3>Under Review</h3>
-                        <p>{dashboard.underReviewApplications}</p>
+                </section>
+
+                {/* QUICK ACTIONS */}
+                <section className="employer-quick-section">
+                    <div className="employer-section-heading">
+                        <div>
+                            <h2>Quick Actions</h2>
+                            <p>Manage your recruitment activities.</p>
+                        </div>
                     </div>
 
-                    <div className="stat-card">
-                        <h3>Accepted</h3>
-                        <p>{dashboard.acceptedApplications}</p>
+                    <div className="employer-quick-actions">
+
+                        <Link to="/employer-jobs" className="employer-action-card">
+                            <span>💼</span>
+                            <div>
+                                <h3>Manage Jobs</h3>
+                                <p>View and manage your posted jobs.</p>
+                            </div>
+                            <strong>→</strong>
+                        </Link>
+
+                        <Link to="/post-job" className="employer-action-card">
+                            <span>➕</span>
+                            <div>
+                                <h3>Post a Job</h3>
+                                <p>Create a new job opportunity.</p>
+                            </div>
+                            <strong>→</strong>
+                        </Link>
+
+                        <Link to="/employer-applications" className="employer-action-card">
+                            <span>📋</span>
+                            <div>
+                                <h3>Review Applications</h3>
+                                <p>Check candidate applications.</p>
+                            </div>
+                            <strong>→</strong>
+                        </Link>
+
                     </div>
+                </section>
 
-                    <div className="stat-card">
-                        <h3>Rejected</h3>
-                        <p>{dashboard.rejectedApplications}</p>
-                    </div>
+            </main>
 
-                </div>
-
-            </div>
+            <footer className="employer-footer">
+                <p>
+                    © {new Date().getFullYear()} JobPortal. All Rights Reserved.
+                </p>
+            </footer>
 
         </div>
     );

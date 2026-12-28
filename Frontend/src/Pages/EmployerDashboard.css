@@ -1,0 +1,272 @@
+
+/* =====================================
+   EMPLOYER DASHBOARD - PROFESSIONAL UI
+===================================== */
+
+.employer-dashboard {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =====================================
+   DASHBOARD NAVBAR
+===================================== */
+
+.employer-dashboard .employer-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 76px;
+    padding: 0 6%;
+    box-sizing: border-box;
+    background: #172554;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.12);
+    z-index: 1000;
+}
+
+.employer-dashboard .employer-navbar h2 {
+    margin: 0;
+    color: white;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Navbar Links */
+
+.employer-dashboard .employer-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.employer-dashboard .employer-nav-links a {
+    padding: 10px 14px;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 7px;
+    transition: 0.25s ease;
+}
+
+.employer-dashboard .employer-nav-links a:hover,
+.employer-dashboard .employer-nav-links a.active {
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+}
+
+/* Logout */
+
+.employer-dashboard .employer-nav-links button {
+    padding: 10px 17px;
+    background: #dc2626;
+    color: white;
+    border: 1px solid #dc2626;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.employer-dashboard .employer-nav-links button:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   DASHBOARD CONTENT
+===================================== */
+
+.employer-dashboard .employer-content {
+    width: 88%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 115px 0 55px;
+    flex: 1;
+}
+
+.employer-dashboard .employer-content > h1 {
+    margin: 0 0 30px;
+    color: #172554;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* =====================================
+   STATISTICS GRID
+===================================== */
+
+.employer-dashboard .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    margin: 0;
+}
+
+/* Statistic Card */
+
+.employer-dashboard .stat-card {
+    position: relative;
+    min-width: 0;
+    padding: 27px 25px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #2563eb;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: 0.3s ease;
+}
+
+.employer-dashboard .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.employer-dashboard .stat-card h3 {
+    margin: 0 0 15px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.employer-dashboard .stat-card p {
+    margin: 0;
+    color: #172554;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Different Card Colors */
+
+.employer-dashboard .stat-card:nth-child(1) {
+    border-left-color: #2563eb;
+}
+
+.employer-dashboard .stat-card:nth-child(2) {
+    border-left-color: #7c3aed;
+}
+
+.employer-dashboard .stat-card:nth-child(3) {
+    border-left-color: #ea580c;
+}
+
+.employer-dashboard .stat-card:nth-child(4) {
+    border-left-color: #0891b2;
+}
+
+.employer-dashboard .stat-card:nth-child(5) {
+    border-left-color: #16a34a;
+}
+
+.employer-dashboard .stat-card:nth-child(6) {
+    border-left-color: #dc2626;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+    .employer-dashboard .employer-content {
+        width: 92%;
+    }
+
+    .employer-dashboard .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .employer-dashboard .employer-navbar {
+        padding: 13px 4%;
+        flex-wrap: wrap;
+    }
+
+    .employer-dashboard .employer-nav-links {
+        gap: 5px;
+    }
+
+    .employer-dashboard .employer-nav-links a {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .employer-dashboard .employer-content {
+        padding-top: 135px;
+    }
+
+    .employer-dashboard .employer-content > h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 600px) {
+    .employer-dashboard .employer-navbar {
+        min-height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 5%;
+    }
+
+    .employer-dashboard .employer-navbar h2 {
+        font-size: 21px;
+    }
+
+    .employer-dashboard .employer-nav-links {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .employer-dashboard .employer-nav-links a {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .employer-dashboard .employer-nav-links button {
+        margin-left: auto;
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .employer-dashboard .employer-content {
+        width: 92%;
+        padding-top: 155px;
+        padding-bottom: 35px;
+    }
+
+    .employer-dashboard .employer-content > h1 {
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+
+    .employer-dashboard .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .employer-dashboard .stat-card {
+        padding: 22px;
+    }
+
+    .employer-dashboard .stat-card p {
+        font-size: 30px;
+    }
+}

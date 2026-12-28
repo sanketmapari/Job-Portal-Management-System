@@ -5,7 +5,6 @@ import API from "../services/api";
 import "./Profile.css";
 
 function Profile() {
-
     const navigate = useNavigate();
 
     const [profile, setProfile] = useState({
@@ -22,7 +21,7 @@ function Profile() {
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
-    // Change Password Popup
+    // Change Password State
     const [showPasswordForm, setShowPasswordForm] = useState(false);
 
     const [passwordData, setPasswordData] = useState({
@@ -35,12 +34,10 @@ function Profile() {
 
     // Load Profile
     useEffect(() => {
-
         let ignore = false;
 
         const fetchProfile = async () => {
             try {
-
                 const response = await API.get("/users/profile");
 
                 if (!ignore) {
@@ -55,7 +52,6 @@ function Profile() {
                 }
 
             } catch (err) {
-
                 if (!ignore) {
                     setError(
                         err.response?.data?.message ||
@@ -64,11 +60,9 @@ function Profile() {
                 }
 
             } finally {
-
                 if (!ignore) {
                     setLoading(false);
                 }
-
             }
         };
 
@@ -77,24 +71,20 @@ function Profile() {
         return () => {
             ignore = true;
         };
-
     }, []);
 
     // Handle Profile Input
     const handleProfileChange = (e) => {
-
         const { name, value } = e.target;
 
-        setProfile(previous => ({
+        setProfile((previous) => ({
             ...previous,
             [name]: value
         }));
-
     };
 
     // Update Profile
     const handleUpdateProfile = async (e) => {
-
         e.preventDefault();
 
         setSaving(true);
@@ -102,7 +92,6 @@ function Profile() {
         setError("");
 
         try {
-
             const response = await API.put("/users/profile", {
                 name: profile.name,
                 phone: profile.phone,
@@ -117,35 +106,28 @@ function Profile() {
             );
 
         } catch (err) {
-
             setError(
                 err.response?.data?.message ||
                 "Unable to update profile."
             );
 
         } finally {
-
             setSaving(false);
-
         }
-
     };
 
     // Handle Password Input
     const handlePasswordChange = (e) => {
-
         const { name, value } = e.target;
 
-        setPasswordData(previous => ({
+        setPasswordData((previous) => ({
             ...previous,
             [name]: value
         }));
-
     };
 
     // Open Password Popup
     const openPasswordPopup = () => {
-
         setPasswordData({
             oldPassword: "",
             newPassword: ""
@@ -153,12 +135,10 @@ function Profile() {
 
         setPasswordError("");
         setShowPasswordForm(true);
-
     };
 
     // Close Password Popup
     const closePasswordPopup = () => {
-
         if (passwordLoading) return;
 
         setShowPasswordForm(false);
@@ -169,47 +149,35 @@ function Profile() {
         });
 
         setPasswordError("");
-
     };
 
     // Change Password
     const handleChangePassword = async (e) => {
-
         e.preventDefault();
-
         setPasswordError("");
 
         if (!passwordData.oldPassword || !passwordData.newPassword) {
-
             setPasswordError("Please fill all password fields.");
             return;
-
         }
 
         if (passwordData.newPassword.length < 6) {
-
             setPasswordError(
                 "New password must contain at least 6 characters."
             );
-
             return;
-
         }
 
         if (passwordData.oldPassword === passwordData.newPassword) {
-
             setPasswordError(
                 "New password must be different from old password."
             );
-
             return;
-
         }
 
         setPasswordLoading(true);
 
         try {
-
             await API.put("/users/change-password", {
                 oldPassword: passwordData.oldPassword,
                 newPassword: passwordData.newPassword
@@ -220,73 +188,67 @@ function Profile() {
                 newPassword: ""
             });
 
-            // Close popup after successful update
             setShowPasswordForm(false);
-
-            // Show success message on profile page
             setMessage("Password changed successfully!");
+            setError("");
 
         } catch (err) {
-
             setPasswordError(
                 err.response?.data?.message ||
                 "Unable to change password. Check your old password."
             );
 
         } finally {
-
             setPasswordLoading(false);
-
         }
-
     };
 
     // Logout
     const handleLogout = () => {
-
         localStorage.removeItem("token");
         localStorage.removeItem("role");
-
         navigate("/login");
-
     };
 
+    // Loading Screen
     if (loading) {
         return (
             <div className="profile-loading">
-                Loading Profile...
+                <div className="profile-spinner"></div>
+                <h3>Loading Your Profile...</h3>
+                <p>Please wait a moment.</p>
             </div>
         );
     }
 
     return (
-
         <div className="profile-page">
 
             {/* Navbar */}
             <nav className="profile-navbar">
 
-                <h2>Job Portal</h2>
+                <h2
+                    className="profile-brand"
+                    onClick={() => navigate("/jobseeker-dashboard")}
+                >
+                    <span>Job</span>Portal
+                </h2>
 
-                <div>
+                <div className="profile-nav-actions">
 
                     <button
                         type="button"
+                        className="profile-dashboard-btn"
                         onClick={() => navigate("/jobseeker-dashboard")}
                     >
                         Dashboard
                     </button>
 
-                    <button
-                        type="button"
-                        className="navbar-password-btn"
-                        onClick={openPasswordPopup}
-                    >
-                        Change Password
-                    </button>
+                    
 
                     <button
                         type="button"
+                        className="profile-logout-btn"
                         onClick={handleLogout}
                     >
                         Logout
@@ -296,28 +258,75 @@ function Profile() {
 
             </nav>
 
-            {/* Profile Content */}
-            <div className="profile-container">
+            {/* Main Content */}
+            <main className="profile-container">
 
-                <h2>My Profile</h2>
+                <div className="profile-heading">
 
-                <p>View and update your personal information.</p>
+                    <div>
+                        <span className="profile-subtitle">
+                            ACCOUNT SETTINGS
+                        </span>
 
-                {/* Profile Form */}
-                <div className="profile-card">
+                        <h1>My Profile</h1>
 
-                    <h3>Personal Information</h3>
+                        <p>
+                            Manage your personal information and
+                            keep your professional profile updated.
+                        </p>
+                    </div>
+
+                </div>
+
+                {/* Profile Overview */}
+                <section className="profile-overview">
+
+                    <div className="profile-avatar">
+                        {profile.name
+                            ? profile.name.charAt(0).toUpperCase()
+                            : "U"}
+                    </div>
+
+                    <div className="profile-overview-details">
+
+                        <h2>{profile.name || "User"}</h2>
+
+                        <p>{profile.email}</p>
+
+                        <span className="profile-role-badge">
+                            {profile.role || "JOB SEEKER"}
+                        </span>
+
+                    </div>
+
+                </section>
+
+                {/* Profile Form Card */}
+                <section className="profile-card">
+
+                    <div className="profile-card-heading">
+                        <div>
+                            <h2>Personal Information</h2>
+                            <p>
+                                Update your details and professional
+                                information.
+                            </p>
+                        </div>
+
+                        <span className="profile-card-icon">👤</span>
+                    </div>
 
                     {message && (
-                        <p className="profile-success">
+                        <div className="profile-success">
+                            <span>✓</span>
                             {message}
-                        </p>
+                        </div>
                     )}
 
                     {error && (
-                        <p className="profile-error">
+                        <div className="profile-error">
                             {error}
-                        </p>
+                        </div>
                     )}
 
                     <form
@@ -325,100 +334,148 @@ function Profile() {
                         onSubmit={handleUpdateProfile}
                     >
 
-                        <div className="profile-field">
+                        <div className="profile-form-grid">
 
-                            <label>Full Name</label>
+                            <div className="profile-field">
+                                <label htmlFor="profile-name">
+                                    Full Name
+                                </label>
 
-                            <input
-                                type="text"
-                                name="name"
-                                value={profile.name}
-                                onChange={handleProfileChange}
-                                required
-                            />
+                                <input
+                                    id="profile-name"
+                                    type="text"
+                                    name="name"
+                                    value={profile.name}
+                                    onChange={handleProfileChange}
+                                    placeholder="Enter your full name"
+                                    required
+                                />
+                            </div>
+
+                            <div className="profile-field">
+                                <label htmlFor="profile-email">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    id="profile-email"
+                                    type="email"
+                                    value={profile.email}
+                                    disabled
+                                />
+
+                                <small>Email address cannot be changed.</small>
+                            </div>
+
+                            <div className="profile-field">
+                                <label htmlFor="profile-role">
+                                    Account Role
+                                </label>
+
+                                <input
+                                    id="profile-role"
+                                    type="text"
+                                    value={profile.role}
+                                    disabled
+                                />
+                            </div>
+
+                            <div className="profile-field">
+                                <label htmlFor="profile-phone">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    id="profile-phone"
+                                    type="tel"
+                                    name="phone"
+                                    value={profile.phone}
+                                    onChange={handleProfileChange}
+                                    placeholder="Enter phone number"
+                                />
+                            </div>
+
+                            <div className="profile-field profile-full-width">
+                                <label htmlFor="profile-skills">
+                                    Professional Skills
+                                </label>
+
+                                <textarea
+                                    id="profile-skills"
+                                    name="skills"
+                                    value={profile.skills}
+                                    onChange={handleProfileChange}
+                                    rows="4"
+                                    placeholder="Example: Java, Spring Boot, React, MySQL"
+                                />
+                            </div>
+
+                            <div className="profile-field profile-full-width">
+                                <label htmlFor="profile-education">
+                                    Education
+                                </label>
+
+                                <textarea
+                                    id="profile-education"
+                                    name="education"
+                                    value={profile.education}
+                                    onChange={handleProfileChange}
+                                    rows="4"
+                                    placeholder="Enter your educational qualifications"
+                                />
+                            </div>
 
                         </div>
 
-                        <div className="profile-field">
+                        <div className="profile-form-footer">
 
-                            <label>Email</label>
+                            <p>
+                                Keep your profile updated to improve
+                                your job opportunities.
+                            </p>
 
-                            <input
-                                type="email"
-                                value={profile.email}
-                                disabled
-                            />
-
-                        </div>
-
-                        <div className="profile-field">
-
-                            <label>Role</label>
-
-                            <input
-                                type="text"
-                                value={profile.role}
-                                disabled
-                            />
+                            <button
+                                type="submit"
+                                className="profile-update-btn"
+                                disabled={saving}
+                            >
+                                {saving
+                                    ? "Saving Changes..."
+                                    : "Save Changes"}
+                            </button>
 
                         </div>
-
-                        <div className="profile-field">
-
-                            <label>Phone</label>
-
-                            <input
-                                type="text"
-                                name="phone"
-                                value={profile.phone}
-                                onChange={handleProfileChange}
-                            />
-
-                        </div>
-
-                        <div className="profile-field">
-
-                            <label>Skills</label>
-
-                            <textarea
-                                name="skills"
-                                value={profile.skills}
-                                onChange={handleProfileChange}
-                                rows="3"
-                            />
-
-                        </div>
-
-                        <div className="profile-field">
-
-                            <label>Education</label>
-
-                            <textarea
-                                name="education"
-                                value={profile.education}
-                                onChange={handleProfileChange}
-                                rows="3"
-                            />
-
-                        </div>
-
-                        <button
-                            type="submit"
-                            className="profile-update-btn"
-                            disabled={saving}
-                        >
-                            {saving ? "Updating..." : "Update Profile"}
-                        </button>
 
                     </form>
 
-                </div>
+                </section>
 
-            </div>
+                {/* Security Card */}
+                <section className="profile-security-card">
 
-            {/* Change Password Popup */}
+                    <div className="security-icon">🔒</div>
+
+                    <div className="security-details">
+                        <h3>Account Security</h3>
+                        <p>
+                            Protect your account by updating your
+                            password regularly.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={openPasswordPopup}
+                    >
+                        Change Password
+                    </button>
+
+                </section>
+
+            </main>
+
+            {/* Change Password Modal */}
             {showPasswordForm && (
-
                 <div
                     className="password-modal-overlay"
                     onClick={closePasswordPopup}
@@ -432,13 +489,15 @@ function Profile() {
                         <div className="password-modal-header">
 
                             <div>
+                                <span className="password-modal-subtitle">
+                                    ACCOUNT SECURITY
+                                </span>
 
                                 <h2>Change Password</h2>
 
                                 <p>
-                                    Update your account password securely.
+                                    Create a strong password for your account.
                                 </p>
-
                             </div>
 
                             <button
@@ -446,6 +505,7 @@ function Profile() {
                                 className="password-close-btn"
                                 onClick={closePasswordPopup}
                                 disabled={passwordLoading}
+                                aria-label="Close password form"
                             >
                                 ×
                             </button>
@@ -458,16 +518,18 @@ function Profile() {
                         >
 
                             {passwordError && (
-                                <p className="profile-error">
+                                <div className="profile-error">
                                     {passwordError}
-                                </p>
+                                </div>
                             )}
 
                             <div className="profile-field">
-
-                                <label>Current Password</label>
+                                <label htmlFor="old-password">
+                                    Current Password
+                                </label>
 
                                 <input
+                                    id="old-password"
                                     type="password"
                                     name="oldPassword"
                                     value={passwordData.oldPassword}
@@ -476,14 +538,15 @@ function Profile() {
                                     autoComplete="current-password"
                                     required
                                 />
-
                             </div>
 
                             <div className="profile-field">
-
-                                <label>New Password</label>
+                                <label htmlFor="new-password">
+                                    New Password
+                                </label>
 
                                 <input
+                                    id="new-password"
                                     type="password"
                                     name="newPassword"
                                     value={passwordData.newPassword}
@@ -494,6 +557,9 @@ function Profile() {
                                     required
                                 />
 
+                                <small>
+                                    Password must contain at least 6 characters.
+                                </small>
                             </div>
 
                             <div className="password-modal-actions">
@@ -509,11 +575,11 @@ function Profile() {
 
                                 <button
                                     type="submit"
-                                    className="profile-update-btn"
+                                    className="password-submit-btn"
                                     disabled={passwordLoading}
                                 >
                                     {passwordLoading
-                                        ? "Changing..."
+                                        ? "Updating..."
                                         : "Update Password"}
                                 </button>
 
@@ -524,13 +590,18 @@ function Profile() {
                     </div>
 
                 </div>
-
             )}
 
+            {/* Footer */}
+            <footer className="profile-footer">
+                <p>
+                    © {new Date().getFullYear()} JobPortal.
+                    All rights reserved.
+                </p>
+            </footer>
+
         </div>
-
     );
-
 }
 
 export default Profile;

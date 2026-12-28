@@ -1,10 +1,7 @@
 
 import { useEffect, useState } from "react";
-
 import { Link } from "react-router-dom";
-
 import API from "../services/api";
-
 import "./Admin.css";
 
 function AdminDashboard() {
@@ -18,7 +15,6 @@ function AdminDashboard() {
     });
 
     const [loading, setLoading] = useState(true);
-
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -63,7 +59,6 @@ function AdminDashboard() {
     const handleLogout = () => {
 
         localStorage.removeItem("token");
-
         localStorage.removeItem("role");
 
         window.location.href = "/login";
@@ -74,15 +69,17 @@ function AdminDashboard() {
 
         <div className="admin-container">
 
-            {/* Admin Navbar */}
+            {/* ADMIN NAVBAR */}
 
             <nav className="admin-navbar">
 
-                <h2>JobPortal Admin</h2>
+                <Link to="/admin-dashboard" className="admin-brand">
+                    Job<span>Portal</span>
+                </Link>
 
                 <div className="admin-nav-links">
 
-                    <Link to="/admin-dashboard">
+                    <Link to="/admin-dashboard" className="admin-nav-active">
                         Dashboard
                     </Link>
 
@@ -110,56 +107,213 @@ function AdminDashboard() {
 
             </nav>
 
-            {/* Dashboard Content */}
+            {/* DASHBOARD CONTENT */}
 
             <main className="admin-content">
 
-                <h1>Admin Dashboard</h1>
+                <section className="admin-dashboard-header">
 
-                <p>Welcome to Job Portal Admin Panel</p>
+                    <div>
+                        <span className="admin-dashboard-label">
+                            ADMIN PANEL
+                        </span>
+
+                        <h1>Dashboard Overview</h1>
+
+                        <p>
+                            Welcome back, Admin! Here's what's happening
+                            with your Job Portal.
+                        </p>
+                    </div>
+
+                    <div className="admin-dashboard-status">
+                        <span className="admin-status-dot"></span>
+                        System Overview
+                    </div>
+
+                </section>
+
+                {/* LOADING */}
 
                 {loading && (
-                    <p>Loading dashboard statistics...</p>
+
+                    <div className="admin-loading">
+                        <div className="admin-loader"></div>
+                        <p>Loading dashboard statistics...</p>
+                    </div>
+
                 )}
 
+                {/* ERROR */}
+
                 {error && (
+
                     <div className="admin-error">
                         {error}
                     </div>
+
                 )}
+
+                {/* STATISTICS */}
 
                 {!loading && !error && (
 
-                    <div className="admin-stats-grid">
+                    <>
 
-                        <div className="admin-stat-card">
-                            <h3>Total Users</h3>
-                            <h2>{stats.totalUsers}</h2>
-                        </div>
+                        <section className="admin-section-heading">
 
-                        <div className="admin-stat-card">
-                            <h3>Job Seekers</h3>
-                            <h2>{stats.totalJobSeekers}</h2>
-                        </div>
+                            <div>
+                                <h2>Platform Statistics</h2>
+                                <p>Overview of your platform activity</p>
+                            </div>
 
-                        <div className="admin-stat-card">
-                            <h3>Employers</h3>
-                            <h2>{stats.totalEmployers}</h2>
-                        </div>
+                        </section>
 
-                        <div className="admin-stat-card">
-                            <h3>Total Jobs</h3>
-                            <h2>{stats.totalJobs}</h2>
-                        </div>
+                        <section className="admin-stats-grid">
 
-                        <div className="admin-stat-card">
-                            <h3>Total Applications</h3>
-                            <h2>{stats.totalApplications}</h2>
-                        </div>
+                            <div className="admin-stat-card admin-card-blue">
 
-                    </div>
+                                <div className="admin-stat-top">
+                                    <div className="admin-stat-icon">👥</div>
+                                    <span>Total Accounts</span>
+                                </div>
+
+                                <h2>{stats.totalUsers}</h2>
+
+                                <p>Total registered users</p>
+
+                            </div>
+
+                            <div className="admin-stat-card admin-card-purple">
+
+                                <div className="admin-stat-top">
+                                    <div className="admin-stat-icon">🎓</div>
+                                    <span>Job Seekers</span>
+                                </div>
+
+                                <h2>{stats.totalJobSeekers}</h2>
+
+                                <p>Registered job seekers</p>
+
+                            </div>
+
+                            <div className="admin-stat-card admin-card-green">
+
+                                <div className="admin-stat-top">
+                                    <div className="admin-stat-icon">🏢</div>
+                                    <span>Employers</span>
+                                </div>
+
+                                <h2>{stats.totalEmployers}</h2>
+
+                                <p>Registered employers</p>
+
+                            </div>
+
+                            <div className="admin-stat-card admin-card-orange">
+
+                                <div className="admin-stat-top">
+                                    <div className="admin-stat-icon">💼</div>
+                                    <span>Total Jobs</span>
+                                </div>
+
+                                <h2>{stats.totalJobs}</h2>
+
+                                <p>Jobs posted on platform</p>
+
+                            </div>
+
+                            <div className="admin-stat-card admin-card-pink">
+
+                                <div className="admin-stat-top">
+                                    <div className="admin-stat-icon">📄</div>
+                                    <span>Applications</span>
+                                </div>
+
+                                <h2>{stats.totalApplications}</h2>
+
+                                <p>Total job applications</p>
+
+                            </div>
+
+                        </section>
+
+                        {/* QUICK ACTIONS */}
+
+                        <section className="admin-section-heading admin-quick-heading">
+
+                            <div>
+                                <h2>Quick Actions</h2>
+                                <p>Manage your Job Portal efficiently</p>
+                            </div>
+
+                        </section>
+
+                        <section className="admin-quick-actions">
+
+                            <Link to="/admin-users" className="admin-action-card">
+
+                                <div className="admin-action-icon">👥</div>
+
+                                <div>
+                                    <h3>Manage Users</h3>
+                                    <p>View and manage registered users.</p>
+                                </div>
+
+                                <span className="admin-action-arrow">→</span>
+
+                            </Link>
+
+                            <Link to="/admin-jobs" className="admin-action-card">
+
+                                <div className="admin-action-icon">💼</div>
+
+                                <div>
+                                    <h3>Manage Jobs</h3>
+                                    <p>View and manage posted jobs.</p>
+                                </div>
+
+                                <span className="admin-action-arrow">→</span>
+
+                            </Link>
+
+                            <Link to="/admin-applications" className="admin-action-card">
+
+                                <div className="admin-action-icon">📋</div>
+
+                                <div>
+                                    <h3>Applications</h3>
+                                    <p>Review and manage applications.</p>
+                                </div>
+
+                                <span className="admin-action-arrow">→</span>
+
+                            </Link>
+
+                            <Link to="/create-employer" className="admin-action-card">
+
+                                <div className="admin-action-icon">🏢</div>
+
+                                <div>
+                                    <h3>Create Employer</h3>
+                                    <p>Create a new employer account.</p>
+                                </div>
+
+                                <span className="admin-action-arrow">→</span>
+
+                            </Link>
+
+                        </section>
+
+                    </>
 
                 )}
+
+                {/* FOOTER */}
+
+                <footer className="admin-dashboard-footer">
+                    <p>© 2026 JobPortal Admin Panel. All rights reserved.</p>
+                </footer>
 
             </main>
 

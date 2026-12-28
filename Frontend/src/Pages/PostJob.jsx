@@ -72,29 +72,40 @@ function PostJob() {
 
         <div className="employer-container">
 
-            <nav className="employer-navbar">
+		<nav className="employer-navbar">
 
-                <h2>JobPortal Employer</h2>
+		    <Link to="/employer-dashboard" className="employer-brand">
+		        Job<span>Portal</span>
+		    </Link>
 
-                <div className="employer-nav-links">
+		    <div className="employer-nav-links">
 
-                    <Link to="/employer-dashboard">Dashboard</Link>
+		        <Link
+		            to="/employer-dashboard"
+		            className="employer-nav-active"
+		        >
+		            Dashboard
+		        </Link>
 
-                    <Link to="/employer-jobs">My Jobs</Link>
+		        <Link to="/employer-jobs">
+		            My Jobs
+		        </Link>
 
-                    <Link to="/post-job">Post Job</Link>
+		        <Link to="/post-job">
+		            Post Job
+		        </Link>
 
-                    <Link to="/employer-applications">
-                        Applications
-                    </Link>
+		        <Link to="/employer-applications">
+		            Applications
+		        </Link>
 
-                    <button onClick={handleLogout}>
-                        Logout
-                    </button>
+		        <button onClick={handleLogout}>
+		            Logout
+		        </button>
 
-                </div>
+		    </div>
 
-            </nav>
+		</nav>
 
             <div className="employer-content">
 
